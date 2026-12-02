@@ -21,20 +21,20 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Russo+One&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect x=%278%27 y=%275%27 width=%2716%27 height=%2722%27 rx=%273%27 fill=%27none%27 stroke=%27%23f2483d%27 stroke-width=%273%27/%3E%3Cline x1=%278%27 y1=%2712%27 x2=%2724%27 y2=%2712%27 stroke=%27%23f2483d%27 stroke-width=%273%27/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect x=%278%27 y=%275%27 width=%2716%27 height=%2722%27 rx=%273%27 fill=%27none%27 stroke=%27%23c93327%27 stroke-width=%273%27/%3E%3Cline x1=%278%27 y1=%2712%27 x2=%2724%27 y2=%2712%27 stroke=%27%23c93327%27 stroke-width=%273%27/%3E%3C/svg%3E">
 <link rel="stylesheet" href="vibe.css">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Organization","name":"САММ","description":"Завод металлической тары в Ногинске: банки, вёдра, канистры, бочки. Полный цикл от порезки жести до литографии.","url":"https://zakharov-sajty.ru/samm","image":"https://zakharov-sajty.ru/samm/assets/og.jpg","telephone":"+7 (495) 730-85-46","address":{"@type":"PostalAddress","streetAddress":"ул. 1-я Ревсобраний, 3А","addressLocality":"Ногинск","addressRegion":"Московская область","addressCountry":"RU"}}
 </script>
 <style>
-  /* ---- тема: стальной графит + белый + красный (по ТЗ заказчика) -------- */
+  /* ---- тема: светлый стальной + белый + красный (правка заказчика: светлее) -------- */
   .v-page {
-    --v-canvas: #14171b; --v-surface: #1e2329;
-    --v-ink: #f4f5f6; --v-ink-soft: #9aa3ac;
-    --v-accent: #f2483d; --v-accent-ink: #1c0806;
+    --v-canvas: #f2f3f5; --v-surface: #ffffff;
+    --v-ink: #17191d; --v-ink-soft: #5c646d;
+    --v-accent: #c93327; --v-accent-ink: #ffffff;
     --v-font-display: "Russo One", "Arial", system-ui, sans-serif;
     --v-font-text: "Manrope", "Segoe UI", system-ui, sans-serif;
-    --v-shadow-color: 5 7 10;
+    --v-shadow-color: 30 34 40;
     --v-radius: 6px;
     --v-display-weight: 400;
     --v-track-tight: -0.01em;
@@ -44,7 +44,7 @@
     --v-accent-25: color-mix(in oklab, var(--v-accent) 25%, transparent);
     --v-accent-10: color-mix(in oklab, var(--v-accent) 10%, transparent);
   }
-  html, body { background: #14171b; }
+  html, body { background: #f2f3f5; }
   .v-page .v-lede { font-weight: 400; }
   .v-page .v-label { font-weight: 600; }
   .v-page .v-btn { font-size: var(--v-t-base); font-weight: 700; }
@@ -86,7 +86,7 @@
   @media (min-width: 861px) {
     .hero__back img { width: 100%; left: 0; object-position: 0% 50%; }
     #top .v-scrim--lead { background: linear-gradient(to right, var(--v-canvas-60) 0%, var(--v-canvas-60) 30%, transparent 56%),
-      radial-gradient(120% 90% at 0% 100%, rgb(0 0 0 / .6) 0%, rgb(0 0 0 / .3) 38%, transparent 70%); }
+      radial-gradient(120% 90% at 0% 100%, rgb(255 255 255 / .5) 0%, rgb(255 255 255 / .22) 38%, transparent 70%); }
   }
   .hero__copy { bottom: clamp(5.5rem, 15vh, 10rem); max-width: min(46rem, 86vw, 80svh - var(--v-gutter)); }
   .hero__label { display: block; margin-bottom: var(--v-4); color: var(--v-ink); opacity: .85; }
@@ -104,7 +104,7 @@
     #top .v-scrim--lead { display: none; }
     .hero__top { display: block; position: absolute; inset: 0 0 auto 0; height: 66%; z-index: 2; pointer-events: none;
       background: linear-gradient(to bottom, var(--v-canvas-85) 0%, var(--v-canvas-85) 50%, var(--v-canvas-60) 80%, transparent 100%); }
-    .hero__tel { text-shadow: 0 1px 10px rgb(0 0 0 / .6); }
+    .hero__tel { text-shadow: 0 1px 10px rgb(255 255 255 / .7); }
     .hero__floor { height: 22%; }
     .v-page .hero__copy { top: 5.2rem; bottom: auto; }
     .hero__copy .v-display { font-size: var(--v-t-2xl); }
@@ -125,10 +125,11 @@
     background: var(--v-surface); border-radius: var(--v-radius); box-shadow: var(--v-e1), var(--v-edge);
     outline: 1px solid transparent; outline-offset: -1px; transition: outline-color .25s var(--v-ease-out); }
   .prod[data-on="1"] { outline-color: var(--v-accent-25); }
-  .prod__fig { aspect-ratio: 4 / 3; border-radius: calc(var(--v-radius) - 2px); border: 1px solid var(--v-hair);
-    background: color-mix(in oklab, var(--v-ink) 4%, transparent); display: grid; place-items: center; color: var(--v-ink-soft); }
-  .prod[data-on="1"] .prod__fig { color: var(--v-accent); border-color: var(--v-accent-25); }
-  .prod__fig svg { width: 34%; height: auto; }
+  .prod__fig { aspect-ratio: 4 / 3; border-radius: calc(var(--v-radius) - 2px); border: 1px solid var(--v-hair); overflow: hidden;
+    background: color-mix(in oklab, var(--v-ink) 4%, transparent); }
+  .prod__fig img { width: 100%; height: 100%; object-fit: cover; }
+  .prod__note { margin-top: var(--v-4); font-size: var(--v-t-sm); color: var(--v-ink-soft); }
+  .prod[data-on="1"] .prod__fig { border-color: var(--v-accent-25); }
   .prod__name { font-family: var(--v-font-display); font-size: var(--v-t-lg); letter-spacing: .02em; line-height: 1.1; }
   .prod__range { font-family: var(--v-font-display); font-size: var(--v-t-xl); color: var(--v-accent); letter-spacing: .02em; line-height: 1; }
   .prod__cap { font-size: var(--v-t-sm); color: var(--v-ink-soft); }
@@ -216,7 +217,7 @@
   .form__field input, .form__field textarea, .form__field select { width: 100%; padding: .85em 1em; border: 1px solid var(--v-hair); border-radius: var(--v-radius);
     background: var(--v-surface); color: var(--v-ink); font: inherit; font-size: var(--v-t-base); }
   .form__field select { appearance: none; -webkit-appearance: none; padding-right: 2.6em;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%239aa3ac' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%235c646d' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");
     background-repeat: no-repeat; background-position: right 1em center; }
   .form__field textarea { resize: vertical; min-height: 4.5em; }
   .form__field input:focus, .form__field textarea:focus, .form__field select:focus { outline: 2px solid var(--v-accent); outline-offset: 1px; border-color: transparent; }
@@ -259,7 +260,7 @@
   <main>
 
     <!-- 1 · УЗНАВАНИЕ: завод, не перекупщик -->
-    <section id="top" data-v-act="pin" data-v-span="2.0" data-v-drift="#14171b" aria-label="Завод металлической тары в Ногинске">
+    <section id="top" data-v-act="pin" data-v-span="2.0" data-v-drift="#f2f3f5" aria-label="Завод металлической тары в Ногинске">
       <div data-v-stage>
         <div class="v-layer hero__back" data-v-parallax="-0.7">
           <picture>
@@ -290,7 +291,7 @@
     </section>
 
     <!-- 2 · ВЫБОР: четыре линейки продукции + шкала объёмов -->
-    <section class="v-section" data-v-act="flow" data-v-drift="#181c21" id="produkciya" aria-label="Продукция завода">
+    <section class="v-section" data-v-act="flow" data-v-drift="#e9ebed" id="produkciya" aria-label="Продукция завода">
       <div class="v-wrap">
         <div class="prod__head" data-v-in data-v-stagger="70">
           <div class="v-stack">
@@ -304,38 +305,39 @@
         </div>
         <div class="prod__grid" data-v-in data-v-stagger="80">
           <article class="prod" data-from="0" data-to="0.439">
-            <div class="prod__fig" aria-hidden="true">
-              <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="17" y="16" width="30" height="36" rx="3"/><path d="M15 10h34v6H15z"/><path d="M23 28h18"/></svg>
+            <div class="prod__fig">
+              <img src="assets/banki.webp" srcset="assets/banki-480.webp 480w, assets/banki.webp 900w" sizes="(max-width: 560px) 100vw, (max-width: 1100px) 50vw, 22rem" alt="Металлическая банка с крышкой" width="900" height="900" loading="lazy" decoding="async">
             </div>
             <h3 class="prod__name">Банки</h3>
             <div class="prod__range v-nums">0,25–5 л</div>
             <div class="scale" aria-hidden="true"><span class="scale__seg" style="--from:0;--to:.439"></span><span class="scale__dot"></span></div>
           </article>
           <article class="prod" data-from="0.541" data-to="0.691">
-            <div class="prod__fig" aria-hidden="true">
-              <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 20h28l-3.5 32h-21L18 20z"/><path d="M18 20c0-8 6.3-13 14-13s14 5 14 13"/><path d="M16 20h32"/></svg>
+            <div class="prod__fig">
+              <img src="assets/vedra.webp" srcset="assets/vedra-480.webp 480w, assets/vedra.webp 900w" sizes="(max-width: 560px) 100vw, (max-width: 1100px) 50vw, 22rem" alt="Стальное ведро с ручкой и крышкой" width="900" height="900" loading="lazy" decoding="async">
             </div>
             <h3 class="prod__name">Вёдра</h3>
             <div class="prod__range v-nums">10–28 л</div>
             <div class="scale" aria-hidden="true"><span class="scale__seg" style="--from:.541;--to:.691"></span><span class="scale__dot"></span></div>
           </article>
           <article class="prod" data-from="0.102" data-to="0.656">
-            <div class="prod__fig" aria-hidden="true">
-              <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="16" y="18" width="32" height="36" rx="4"/><path d="M25 18v-5h14v5"/><path d="M25 13h14"/><path d="M43 18v-4h5v7"/><path d="M24 32h16"/></svg>
+            <div class="prod__fig">
+              <img src="assets/kanistry.webp" srcset="assets/kanistry-480.webp 480w, assets/kanistry.webp 900w" sizes="(max-width: 560px) 100vw, (max-width: 1100px) 50vw, 22rem" alt="Металлическая канистра с ручкой" width="900" height="900" loading="lazy" decoding="async">
             </div>
             <h3 class="prod__name">Канистры</h3>
             <div class="prod__range v-nums">0,5–22 л</div>
             <div class="scale" aria-hidden="true"><span class="scale__seg" style="--from:.102;--to:.656"></span><span class="scale__dot"></span></div>
           </article>
           <article class="prod" data-from="0.702" data-to="1">
-            <div class="prod__fig" aria-hidden="true">
-              <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="18" y="8" width="28" height="48" rx="6"/><path d="M18 22h28"/><path d="M18 42h28"/></svg>
+            <div class="prod__fig">
+              <img src="assets/bochki.webp" srcset="assets/bochki-480.webp 480w, assets/bochki.webp 900w" sizes="(max-width: 560px) 100vw, (max-width: 1100px) 50vw, 22rem" alt="Стальная бочка с обручами" width="900" height="900" loading="lazy" decoding="async">
             </div>
             <h3 class="prod__name">Бочки</h3>
             <div class="prod__range v-nums">30–230 л</div>
             <div class="scale" aria-hidden="true"><span class="scale__seg" style="--from:.702;--to:1"></span><span class="scale__dot"></span></div>
           </article>
         </div>
+        <p class="prod__note" data-v-in data-v-in-self>Фото демонстрационные – заменим на каталожные снимки вашей тары.</p>
         <div class="badge" data-v-in data-v-in-self>
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l8 3v6c0 5-3.5 9.3-8 11-4.5-1.7-8-6-8-11V5l8-3z"/><path d="M8.5 12l2.5 2.5 4.5-4.5"/></svg>
           <span>Производим тару по техническим условиям, включая требования Минобороны</span>
@@ -344,7 +346,7 @@
     </section>
 
     <!-- 3 · ДОКАЗАТЕЛЬСТВО: полный цикл, лента этапов -->
-    <section id="proizvodstvo" data-v-act="pan" data-v-span="2.2" data-v-drift="#111419" aria-label="Производство: полный цикл">
+    <section id="proizvodstvo" data-v-act="pan" data-v-span="2.2" data-v-drift="#e2e5e9" aria-label="Производство: полный цикл">
       <div data-v-stage>
         <div class="proizv">
           <div class="rail" data-v-pan="0.04">
@@ -353,22 +355,31 @@
               <h2 class="v-display v-display--lg">Полный цикл на своей площадке</h2>
               <p class="v-soft">От порезки жести до литографии – поэтому мы не перекупщики: отвечаем за каждый этап сами.</p>
             </div>
-            <article class="cyc">
+            <article class="cyc cyc--photo">
               <span class="cyc__num">01</span>
+              <figure class="cyc__fig">
+                <img src="assets/cut.webp" srcset="assets/cut-480.webp 480w, assets/cut.webp 900w" sizes="(max-width: 860px) 78vw, 30rem" alt="Порезка рулонной жести на линии продольной резки" width="900" height="1200" loading="lazy" decoding="async">
+              </figure>
               <div class="cyc__body">
                 <h3>Порезка жести</h3>
                 <p>Раскрой стального листа под формат будущей тары.</p>
               </div>
             </article>
-            <article class="cyc">
+            <article class="cyc cyc--photo">
               <span class="cyc__num">02</span>
+              <figure class="cyc__fig">
+                <img src="assets/forming.webp" srcset="assets/forming-480.webp 480w, assets/forming.webp 900w" sizes="(max-width: 860px) 78vw, 30rem" alt="Формовка корпуса банки на прессе" width="900" height="1200" loading="lazy" decoding="async">
+              </figure>
               <div class="cyc__body">
                 <h3>Формовка</h3>
                 <p>Корпус, крышка и дно принимают форму под нужный объём.</p>
               </div>
             </article>
-            <article class="cyc">
+            <article class="cyc cyc--photo">
               <span class="cyc__num">03</span>
+              <figure class="cyc__fig">
+                <img src="assets/seaming.webp" srcset="assets/seaming-480.webp 480w, assets/seaming.webp 900w" sizes="(max-width: 860px) 78vw, 30rem" alt="Закатка крышки на корпусе банки" width="900" height="1200" loading="lazy" decoding="async">
+              </figure>
               <div class="cyc__body">
                 <h3>Сборка и закатка</h3>
                 <p>Соединяем корпус и дно в герметичный шов.</p>
@@ -390,7 +401,7 @@
     </section>
 
     <!-- 4 · ПЕРСОНА: кому поставляем -->
-    <section class="v-section" data-v-act="flow" data-v-drift="#181c21" id="dlya-kogo" aria-label="Для кого производим тару">
+    <section class="v-section" data-v-act="flow" data-v-drift="#e9ebed" id="dlya-kogo" aria-label="Для кого производим тару">
       <div class="v-wrap">
         <div class="who__head" data-v-in data-v-stagger="70">
           <span class="v-label">Для кого</span>
@@ -405,7 +416,7 @@
     </section>
 
     <!-- 5 · ЦЕНА-ОРИЕНТИР -->
-    <section class="v-section v-section--tight" data-v-act="flow" data-v-drift="#14171b" id="ceny" aria-label="Цены">
+    <section class="v-section v-section--tight" data-v-act="flow" data-v-drift="#f2f3f5" id="ceny" aria-label="Цены">
       <div class="v-wrap">
         <div class="priceband" data-v-reveal="up" data-v-reveal-at="0.1 0.5">
           <span class="v-label">Цены</span>
@@ -416,7 +427,7 @@
     </section>
 
     <!-- 6 · ДЕЙСТВИЕ: форма «Запросить прайс» -->
-    <section data-v-act="flow" data-v-drift="#111419" id="zapis" aria-label="Запросить прайс">
+    <section data-v-act="flow" data-v-drift="#e2e5e9" id="zapis" aria-label="Запросить прайс">
       <div class="close" data-v-spotlight>
         <div class="close__inner">
           <div data-v-in data-v-stagger="80">
