@@ -78,7 +78,7 @@
   }
   @media (max-width: 860px) { .bar.is-scrolled { background: color-mix(in oklab, var(--v-canvas) 96%, transparent); } }
   @media (max-width: 860px) {
-    .hero__tel, .hero__note, .prod__range, .prod__cap, .cyc p, .cycle__title p, .who p, .priceband__sub, .close__hint, .close__meta, .form__consent, .form__ok p, .badge { font-size: .95rem; }
+    .hero__tel, .hero__note, .prod__range, .prod__cap, .cyc p, .who p, .priceband__sub, .close__hint, .close__meta, .form__consent, .form__ok p, .badge { font-size: .95rem; }
   }
 
   /* ---- hero: рулон жести под жёстким светом ------------------------------ */
@@ -153,34 +153,26 @@
   }
   @media (max-width: 560px) { .prod__grid { grid-template-columns: 1fr; } .prod { grid-template-rows: auto auto auto auto; } }
 
-  /* ---- производство: лента полного цикла ---------------------------------- */
-  .proizv { height: 100%; display: flex; align-items: center; }
-  .rail { padding-inline: var(--v-gutter); align-items: stretch; }
-  .cyc { flex: none; width: 24rem; min-height: min(48svh, 24rem); display: grid; grid-template-rows: auto 1fr; gap: var(--v-4); padding: var(--v-6); border-radius: var(--v-radius);
+  /* ---- производство: сетка этапов полного цикла ------------------------------ */
+  .cycle__head { display: grid; gap: var(--v-3); margin-bottom: var(--v-7); max-width: 52rem; }
+  .cycle__head .v-lede { color: var(--v-ink-soft); max-width: 46ch; }
+  .cycle__grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--v-4); }
+  .cyc { display: grid; grid-template-rows: auto auto 1fr; gap: var(--v-3); padding: var(--v-4); border-radius: var(--v-radius);
     background: var(--v-surface); box-shadow: var(--v-e1), var(--v-edge); }
-  .cyc--title { width: 28rem; background: transparent; box-shadow: none; padding-left: 0; grid-template-rows: auto auto 1fr; align-content: center; }
-  .cyc--title .v-display--lg { font-size: clamp(2rem, 1.3rem + 2.6vw, 3.4rem); }
-  .cyc--title p { align-self: end; max-width: 32ch; }
-  .cyc__num { font-family: var(--v-font-display); font-size: var(--v-t-xl); color: var(--v-accent); letter-spacing: .02em; }
-  .cyc__body { display: grid; gap: var(--v-3); align-content: start; }
-  .cyc h3 { font-family: var(--v-font-display); font-size: var(--v-t-xl); letter-spacing: .02em; line-height: 1.1; text-wrap: balance; }
-  .cyc p { color: var(--v-ink-soft); text-wrap: pretty; }
-  .cyc--photo { width: 30rem; grid-template-rows: auto auto 1fr; }
-  .cyc__fig { aspect-ratio: 4 / 3; border-radius: var(--v-radius); overflow: hidden; box-shadow: var(--v-edge); }
+  .cyc__num { font-family: var(--v-font-display); font-size: var(--v-t-lg); color: var(--v-accent); letter-spacing: .02em; }
+  .cyc__fig { aspect-ratio: 4 / 3; border-radius: calc(var(--v-radius) - 2px); overflow: hidden; border: 1px solid var(--v-hair); }
   .cyc__fig img { width: 100%; height: 100%; object-fit: cover; object-position: center 55%; }
+  .cyc__body { display: grid; gap: var(--v-2); align-content: start; }
+  .cyc h3 { font-family: var(--v-font-display); font-size: var(--v-t-lg); letter-spacing: .02em; line-height: 1.1; text-wrap: balance; }
+  .cyc p { color: var(--v-ink-soft); text-wrap: pretty; }
   .cyc--last { box-shadow: var(--v-e2), inset 0 0 0 1px var(--v-accent-25); }
+  @media (max-width: 1100px) { .cycle__grid { grid-template-columns: 1fr 1fr; } }
   @media (max-width: 860px) {
-    .cyc { width: 78vw; min-height: 0; padding: var(--v-5); }
-    .cyc--title { width: 78vw; padding-left: 0; min-height: 0; }
-    .cyc--title p { align-self: start; }
-    .cyc--photo { width: 78vw; }
-    .cyc__fig { aspect-ratio: 16 / 10; }
+    .cycle__head { margin-bottom: var(--v-5); }
     .cyc h3 { font-size: var(--v-t-lg); }
+    .cyc__fig { aspect-ratio: 16 / 10; }
   }
-  @media (pointer: coarse) {
-    .v-page .proizv { display: block; padding-block: var(--v-section); }
-    .v-page .rail { padding-block: var(--v-2); }
-  }
+  @media (max-width: 560px) { .cycle__grid { grid-template-columns: 1fr; } }
 
   /* ---- для кого: три отрасли ---------------------------------------------- */
   .who__head { display: grid; gap: var(--v-3); margin-bottom: var(--v-7); max-width: 46rem; }
@@ -352,57 +344,55 @@
       </div>
     </section>
 
-    <!-- 3 · ДОКАЗАТЕЛЬСТВО: полный цикл, лента этапов -->
-    <section id="proizvodstvo" data-v-act="pan" data-v-span="2.2" data-v-drift="#e2e5e9" aria-label="Производство: полный цикл">
-      <div data-v-stage>
-        <div class="proizv">
-          <div class="rail" data-v-pan="0.04">
-            <div class="cyc cyc--title">
-              <span class="v-label">Производство</span>
-              <h2 class="v-display v-display--lg">Полный цикл на своей площадке</h2>
-              <p class="v-soft">От порезки жести до литографии – поэтому мы не перекупщики: отвечаем за каждый этап сами.</p>
+    <!-- 3 · ДОКАЗАТЕЛЬСТВО: полный цикл, сетка этапов -->
+    <section class="v-section" data-v-act="flow" data-v-drift="#e2e5e9" id="proizvodstvo" aria-label="Производство: полный цикл">
+      <div class="v-wrap">
+        <div class="cycle__head" data-v-in data-v-stagger="70">
+          <span class="v-label">Производство</span>
+          <h2 class="v-display v-display--lg">Полный цикл на своей площадке</h2>
+          <p class="v-lede">От порезки жести до литографии – поэтому мы не перекупщики: отвечаем за каждый этап сами.</p>
+        </div>
+        <div class="cycle__grid" data-v-in data-v-stagger="80">
+          <article class="cyc">
+            <span class="cyc__num">01</span>
+            <figure class="cyc__fig">
+              <img src="assets/cut.webp" srcset="assets/cut-480.webp 480w, assets/cut.webp 900w" sizes="(max-width: 560px) 100vw, (max-width: 1100px) 50vw, 19rem" alt="Порезка рулонной жести на линии продольной резки" width="900" height="1200" loading="lazy" decoding="async">
+            </figure>
+            <div class="cyc__body">
+              <h3>Порезка жести</h3>
+              <p>Раскрой стального листа под формат будущей тары.</p>
             </div>
-            <article class="cyc cyc--photo">
-              <span class="cyc__num">01</span>
-              <figure class="cyc__fig">
-                <img src="assets/cut.webp" srcset="assets/cut-480.webp 480w, assets/cut.webp 900w" sizes="(max-width: 860px) 78vw, 30rem" alt="Порезка рулонной жести на линии продольной резки" width="900" height="1200" loading="lazy" decoding="async">
-              </figure>
-              <div class="cyc__body">
-                <h3>Порезка жести</h3>
-                <p>Раскрой стального листа под формат будущей тары.</p>
-              </div>
-            </article>
-            <article class="cyc cyc--photo">
-              <span class="cyc__num">02</span>
-              <figure class="cyc__fig">
-                <img src="assets/forming.webp" srcset="assets/forming-480.webp 480w, assets/forming.webp 900w" sizes="(max-width: 860px) 78vw, 30rem" alt="Формовка корпуса банки на прессе" width="900" height="1200" loading="lazy" decoding="async">
-              </figure>
-              <div class="cyc__body">
-                <h3>Формовка</h3>
-                <p>Корпус, крышка и дно принимают форму под нужный объём.</p>
-              </div>
-            </article>
-            <article class="cyc cyc--photo">
-              <span class="cyc__num">03</span>
-              <figure class="cyc__fig">
-                <img src="assets/seaming.webp" srcset="assets/seaming-480.webp 480w, assets/seaming.webp 900w" sizes="(max-width: 860px) 78vw, 30rem" alt="Закатка крышки на корпусе банки" width="900" height="1200" loading="lazy" decoding="async">
-              </figure>
-              <div class="cyc__body">
-                <h3>Сборка и закатка</h3>
-                <p>Соединяем корпус и дно в герметичный шов.</p>
-              </div>
-            </article>
-            <article class="cyc cyc--photo cyc--last">
-              <span class="cyc__num">04</span>
-              <figure class="cyc__fig">
-                <img src="assets/litho.webp" srcset="assets/litho-480.webp 480w, assets/litho.webp 900w" sizes="(max-width: 860px) 78vw, 30rem" alt="Печатные валы с красной краской на литографской линии" width="900" height="1200" loading="lazy" decoding="async">
-              </figure>
-              <div class="cyc__body">
-                <h3>Литография</h3>
-                <p>Свой дизайн-центр: нанесём фирменную печать заказчика на тару.</p>
-              </div>
-            </article>
-          </div>
+          </article>
+          <article class="cyc">
+            <span class="cyc__num">02</span>
+            <figure class="cyc__fig">
+              <img src="assets/forming.webp" srcset="assets/forming-480.webp 480w, assets/forming.webp 900w" sizes="(max-width: 560px) 100vw, (max-width: 1100px) 50vw, 19rem" alt="Формовка корпуса банки на прессе" width="900" height="1200" loading="lazy" decoding="async">
+            </figure>
+            <div class="cyc__body">
+              <h3>Формовка</h3>
+              <p>Корпус, крышка и дно принимают форму под нужный объём.</p>
+            </div>
+          </article>
+          <article class="cyc">
+            <span class="cyc__num">03</span>
+            <figure class="cyc__fig">
+              <img src="assets/seaming.webp" srcset="assets/seaming-480.webp 480w, assets/seaming.webp 900w" sizes="(max-width: 560px) 100vw, (max-width: 1100px) 50vw, 19rem" alt="Закатка крышки на корпусе банки" width="900" height="1200" loading="lazy" decoding="async">
+            </figure>
+            <div class="cyc__body">
+              <h3>Сборка и закатка</h3>
+              <p>Соединяем корпус и дно в герметичный шов.</p>
+            </div>
+          </article>
+          <article class="cyc cyc--last">
+            <span class="cyc__num">04</span>
+            <figure class="cyc__fig">
+              <img src="assets/litho.webp" srcset="assets/litho-480.webp 480w, assets/litho.webp 900w" sizes="(max-width: 560px) 100vw, (max-width: 1100px) 50vw, 19rem" alt="Печатные валы с красной краской на литографской линии" width="900" height="1200" loading="lazy" decoding="async">
+            </figure>
+            <div class="cyc__body">
+              <h3>Литография</h3>
+              <p>Свой дизайн-центр: нанесём фирменную печать заказчика на тару.</p>
+            </div>
+          </article>
         </div>
       </div>
     </section>
