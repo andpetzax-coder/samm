@@ -66,7 +66,9 @@
   .bar__tag { font-size: var(--v-t-xs); color: var(--v-ink-soft); white-space: nowrap; }
   .bar__right { display: flex; align-items: center; gap: var(--v-4); }
   .bar__tels { display: flex; gap: var(--v-4); }
-  .bar__tel { text-decoration: none; font-weight: 600; font-size: var(--v-t-sm); color: var(--v-ink); display: inline-flex; align-items: center; min-height: 44px; padding: 0 var(--v-1); white-space: nowrap; }
+  .bar__tel, .bar__link { text-decoration: none; font-weight: 600; font-size: var(--v-t-sm); color: var(--v-ink); display: inline-flex; align-items: center; min-height: 44px; padding: 0 var(--v-1); white-space: nowrap; }
+  .bar__link { border-bottom: 1px solid transparent; }
+  .bar__link:hover { border-bottom-color: var(--v-hair); }
   @media (max-width: 1120px) { .bar__tag { display: none; } }
   @media (max-width: 1000px) { .bar__tels { display: none; } }
   @media (max-width: 700px) {
@@ -128,7 +130,8 @@
   .prod__fig { aspect-ratio: 4 / 3; border-radius: calc(var(--v-radius) - 2px); border: 1px solid var(--v-hair); overflow: hidden;
     background: color-mix(in oklab, var(--v-ink) 4%, transparent); }
   .prod__fig img { width: 100%; height: 100%; object-fit: cover; }
-  .prod__note { margin-top: var(--v-4); font-size: var(--v-t-sm); color: var(--v-ink-soft); }
+  .prod__note { font-size: var(--v-t-sm); color: var(--v-ink-soft); }
+  .prod__more { margin-top: var(--v-5); display: flex; flex-wrap: wrap; align-items: center; gap: var(--v-4) var(--v-5); }
   .prod[data-on="1"] .prod__fig { border-color: var(--v-accent-25); }
   .prod__name { font-family: var(--v-font-display); font-size: var(--v-t-lg); letter-spacing: .02em; line-height: 1.1; }
   .prod__range { font-family: var(--v-font-display); font-size: var(--v-t-xl); color: var(--v-accent); letter-spacing: .02em; line-height: 1; }
@@ -249,6 +252,7 @@
       <span class="bar__tag">завод металлической тары · Ногинск</span>
     </div>
     <nav class="bar__right" aria-label="Быстрые ссылки">
+      <a class="bar__link" href="produkciya.html">Продукция</a>
       <span class="bar__tels">
         <a class="bar__tel" href="tel:+74957308546">(495) 730-85-46</a>
         <a class="bar__tel" href="tel:+74955454450">(495) 545-44-50</a>
@@ -337,7 +341,10 @@
             <div class="scale" aria-hidden="true"><span class="scale__seg" style="--from:.702;--to:1"></span><span class="scale__dot"></span></div>
           </article>
         </div>
-        <p class="prod__note" data-v-in data-v-in-self>Фото демонстрационные – заменим на каталожные снимки вашей тары.</p>
+        <div class="prod__more" data-v-in data-v-in-self>
+          <a class="v-btn v-btn--ghost" href="produkciya.html">Вся продукция и спецификации</a>
+          <p class="prod__note">Фото демонстрационные – заменим на каталожные снимки вашей тары.</p>
+        </div>
         <div class="badge" data-v-in data-v-in-self>
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l8 3v6c0 5-3.5 9.3-8 11-4.5-1.7-8-6-8-11V5l8-3z"/><path d="M8.5 12l2.5 2.5 4.5-4.5"/></svg>
           <span>Производим тару по техническим условиям, включая требования Минобороны</span>
