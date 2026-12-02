@@ -66,15 +66,18 @@
   .bar__tag { font-size: var(--v-t-xs); color: var(--v-ink-soft); white-space: nowrap; }
   .bar__right { display: flex; align-items: center; gap: var(--v-4); }
   .bar__tels { display: flex; gap: var(--v-4); }
-  .bar__tel, .bar__link { text-decoration: none; font-weight: 600; font-size: var(--v-t-sm); color: var(--v-ink); display: inline-flex; align-items: center; min-height: 44px; padding: 0 var(--v-1); white-space: nowrap; }
-  .bar__link { border-bottom: 1px solid transparent; }
-  .bar__link:hover { border-bottom-color: var(--v-hair); }
+  .bar__tel { text-decoration: none; font-weight: 600; font-size: var(--v-t-sm); color: var(--v-ink); display: inline-flex; align-items: center; min-height: 44px; padding: 0 var(--v-1); white-space: nowrap; }
   @media (max-width: 1120px) { .bar__tag { display: none; } }
   @media (max-width: 1000px) { .bar__tels { display: none; } }
   @media (max-width: 700px) {
     .bar .v-btn { padding: 0 1em; min-height: 44px; font-size: .9rem; }
     .bar__right { gap: var(--v-2); }
     .bar__mark { font-size: 1.05rem; }
+  }
+  @media (max-width: 480px) {
+    .bar { padding-inline: 10px; gap: var(--v-2); }
+    .bar .v-btn { padding: 0 .72em; font-size: .82rem; }
+    .bar__mark { font-size: 1rem; }
   }
   @media (max-width: 860px) { .bar.is-scrolled { background: color-mix(in oklab, var(--v-canvas) 96%, transparent); } }
   @media (max-width: 860px) {
@@ -244,7 +247,7 @@
       <span class="bar__tag">завод металлической тары · Ногинск</span>
     </div>
     <nav class="bar__right" aria-label="Быстрые ссылки">
-      <a class="bar__link" href="produkciya.html">Продукция</a>
+      <a class="v-btn" href="produkciya.html">Наша продукция</a>
       <span class="bar__tels">
         <a class="bar__tel" href="tel:+74957308546">(495) 730-85-46</a>
         <a class="bar__tel" href="tel:+74955454450">(495) 545-44-50</a>
@@ -280,7 +283,6 @@
           <p class="v-lede">Полный цикл – от порезки жести до литографии. Банки, вёдра, канистры, бочки.</p>
           <div class="hero__cta">
             <a class="v-btn" href="#zapis">Запросить прайс</a>
-            <a class="v-btn v-btn--ghost" href="produkciya.html" data-v-rise="0">Наша продукция</a>
             <a class="v-btn v-btn--ghost" href="tel:+74957308546" data-v-rise="0">Позвонить</a>
           </div>
         </div>
